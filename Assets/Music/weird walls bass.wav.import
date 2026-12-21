@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://je5bp74p5wd5"
+path="res://.godot/imported/weird walls bass.wav-60f84dfda7e61bb6a6617aaba763b39f.sample"
+
+[deps]
+
+source_file="res://Assets/Music/weird walls bass.wav"
+dest_files=["res://.godot/imported/weird walls bass.wav-60f84dfda7e61bb6a6617aaba763b39f.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

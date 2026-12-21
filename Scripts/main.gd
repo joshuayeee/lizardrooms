@@ -7,12 +7,15 @@ const MAX_DONUTS: int = 100
 @onready var sound_player: AudioStreamPlayer = $SoundPlayer
 @onready var player_state_com: PlayerStateCom = $PlayerStateCom
 @onready var player_state: PlayerStateCom.States = player_state_com.States.NORMAL
+@onready var music_player: AudioStreamPlayer = $MusicPlayer
 
 var screen: Screen = null
 
 var lives: int = 2
 var donuts: int = 0
 var checkpoint_num: int = 0
+
+var music_loop: bool = false
 
 func _ready() -> void:
 	EventsBus.play_sound_request.connect(play_sound)
@@ -92,6 +95,8 @@ func connect_screen_signals() -> void:
 	screen.connect_player_request.connect(connect_player_signals)
 	screen.update_labels_request.connect(update_level_labels)
 	screen.connect_end_manager_request.connect(connect_end_manager)
+	screen.request_song.connect(play_song)
+	screen.request_stop_song.connect(stop_song)
 
 func reset_stats() -> void:
 	lives = 2
@@ -158,6 +163,18 @@ func check_max_donuts() -> void:
 func play_sound(stream: AudioStream) -> void:
 	sound_player.stream = stream
 	sound_player.play()
+
+func play_song(stream: AudioStream, loop: bool) -> void:
+	music_player.stream = stream
+	music_player.play()
+	music_loop = loop
+
+func stop_song() -> void:
+	music_player.stop()
+
+func _on_music_player_finished() -> void:
+	if (music_loop):
+		music_player.play()
 
 #debug
 func _input(_event: InputEvent) -> void:
