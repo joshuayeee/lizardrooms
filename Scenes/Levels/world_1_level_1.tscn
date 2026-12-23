@@ -229,14 +229,14 @@ sources/0 = SubResource("TileSetAtlasSource_lti81")
 script = ExtResource("1_7qcv7")
 front_layer = NodePath("FrontLayer")
 mid_layer = NodePath("MidLayer")
-UI_layer = NodePath("FrontLayer/UILayer")
+UI_layer = NodePath("UILayer")
 back_layer = NodePath("BackLayer")
 checkpoint_manager = NodePath("FrontLayer/CheckpointManager")
 cam_point_manager = NodePath("FrontLayer/CamPointManager")
 jawbreaker_manager = NodePath("FrontLayer/JawbreakerManager")
 canny_manager = NodePath("BackLayer/CannyManager")
-lives_label = NodePath("FrontLayer/UILayer/LivesLabel")
-donuts_label = NodePath("FrontLayer/UILayer/DonutsLabel")
+lives_label = NodePath("UILayer/LivesLabel")
+donuts_label = NodePath("UILayer/DonutsLabel")
 enemy_managers = [NodePath("FrontLayer/EnemyManager"), NodePath("BackLayer/BackEnemyManager")]
 metadata/_custom_type_script = "uid://chtkpxe6gmto8"
 
@@ -244,71 +244,6 @@ metadata/_custom_type_script = "uid://chtkpxe6gmto8"
 
 [node name="FrontLayer" type="CanvasLayer" parent="." unique_id=2140184272]
 follow_viewport_enabled = true
-
-[node name="UILayer" type="CanvasLayer" parent="FrontLayer" unique_id=187598264]
-layer = 0
-
-[node name="ColorRect" type="ColorRect" parent="FrontLayer/UILayer" unique_id=257718068]
-z_index = -1
-anchors_preset = 10
-anchor_right = 1.0
-offset_bottom = 40.0
-grow_horizontal = 2
-color = Color(0, 0, 0, 1)
-
-[node name="TextureRect" type="TextureRect" parent="FrontLayer/UILayer" unique_id=580163629]
-anchors_preset = -1
-anchor_left = 0.032
-anchor_top = 0.056
-anchor_right = 0.032
-anchor_bottom = 0.056
-offset_left = -20.480001
-offset_top = -20.16
-offset_right = 20.519999
-offset_bottom = 19.84
-texture = ExtResource("12_lti81")
-stretch_mode = 5
-
-[node name="LivesLabel" type="Label" parent="FrontLayer/UILayer" unique_id=555937373]
-anchors_preset = -1
-anchor_left = 0.08400001
-anchor_top = 0.061000004
-anchor_right = 0.08400001
-anchor_bottom = 0.061000004
-offset_left = -15.760002
-offset_top = -18.960001
-offset_right = 15.239998
-offset_bottom = 19.039999
-theme_override_fonts/font = ExtResource("13_6pj2d")
-text = "2"
-vertical_alignment = 1
-
-[node name="TextureRect2" type="TextureRect" parent="FrontLayer/UILayer" unique_id=1360496539]
-anchors_preset = -1
-anchor_left = 0.185
-anchor_top = 0.058000002
-anchor_right = 0.185
-anchor_bottom = 0.058000002
-offset_left = -24.400002
-offset_top = -23.880001
-offset_right = 24.599998
-offset_bottom = 24.119999
-texture = ExtResource("13_wq0x4")
-stretch_mode = 5
-
-[node name="DonutsLabel" type="Label" parent="FrontLayer/UILayer" unique_id=1882358742]
-anchors_preset = -1
-anchor_left = 0.24400002
-anchor_top = 0.061000004
-anchor_right = 0.24400002
-anchor_bottom = 0.061000004
-offset_left = -20.160004
-offset_top = -19.960001
-offset_right = 19.839996
-offset_bottom = 20.039999
-theme_override_fonts/font = ExtResource("13_6pj2d")
-text = "0"
-vertical_alignment = 1
 
 [node name="ItemManager" parent="FrontLayer" unique_id=256143669 instance=ExtResource("9_su1xx")]
 
@@ -825,6 +760,71 @@ position = Vector2(6208, 96)
 position = Vector2(5024, 96)
 
 [node name="JawbreakerManager" parent="FrontLayer" unique_id=1158831527 instance=ExtResource("14_rv287")]
+
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=187598264]
+layer = 0
+
+[node name="ColorRect" type="ColorRect" parent="UILayer" unique_id=257718068]
+z_index = -1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 40.0
+grow_horizontal = 2
+color = Color(0, 0, 0, 1)
+
+[node name="TextureRect" type="TextureRect" parent="UILayer" unique_id=580163629]
+anchors_preset = -1
+anchor_left = 0.032
+anchor_top = 0.056
+anchor_right = 0.032
+anchor_bottom = 0.056
+offset_left = -20.480001
+offset_top = -20.16
+offset_right = 20.519999
+offset_bottom = 19.84
+texture = ExtResource("12_lti81")
+stretch_mode = 5
+
+[node name="LivesLabel" type="Label" parent="UILayer" unique_id=555937373]
+anchors_preset = -1
+anchor_left = 0.08400001
+anchor_top = 0.061000004
+anchor_right = 0.08400001
+anchor_bottom = 0.061000004
+offset_left = -15.760002
+offset_top = -18.960001
+offset_right = 15.239998
+offset_bottom = 19.039999
+theme_override_fonts/font = ExtResource("13_6pj2d")
+text = "2"
+vertical_alignment = 1
+
+[node name="TextureRect2" type="TextureRect" parent="UILayer" unique_id=1360496539]
+anchors_preset = -1
+anchor_left = 0.185
+anchor_top = 0.058000002
+anchor_right = 0.185
+anchor_bottom = 0.058000002
+offset_left = -24.400002
+offset_top = -23.880001
+offset_right = 24.599998
+offset_bottom = 24.119999
+texture = ExtResource("13_wq0x4")
+stretch_mode = 5
+
+[node name="DonutsLabel" type="Label" parent="UILayer" unique_id=1882358742]
+anchors_preset = -1
+anchor_left = 0.24400002
+anchor_top = 0.061000004
+anchor_right = 0.24400002
+anchor_bottom = 0.061000004
+offset_left = -20.160004
+offset_top = -19.960001
+offset_right = 19.839996
+offset_bottom = 20.039999
+theme_override_fonts/font = ExtResource("13_6pj2d")
+text = "0"
+vertical_alignment = 1
 
 [node name="MidLayer" type="CanvasLayer" parent="." unique_id=281643907]
 layer = -1

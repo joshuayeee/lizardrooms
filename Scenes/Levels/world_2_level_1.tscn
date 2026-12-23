@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://ddcm1ierfatxm"]
 
 [ext_resource type="Script" uid="uid://chtkpxe6gmto8" path="res://Scripts/level.gd" id="1_4870c"]
+[ext_resource type="PackedScene" uid="uid://kta6624wpj8l" path="res://Scenes/pause_layer.tscn" id="2_b3yaw"]
 [ext_resource type="PackedScene" uid="uid://cylyi3qu4kvp8" path="res://Scenes/Items/item_manager.tscn" id="2_q4nk0"]
 [ext_resource type="PackedScene" uid="uid://bbyn7idhdpxwu" path="res://Scenes/cam_point_manager.tscn" id="3_feh6m"]
 [ext_resource type="PackedScene" uid="uid://dmdioky32x80" path="res://Scenes/special_cam_point.tscn" id="3_qomnu"]
@@ -466,6 +467,8 @@ lives_label = NodePath("UILayer/LivesLabel")
 donuts_label = NodePath("UILayer/DonutsLabel")
 enemy_managers = [NodePath("FrontLayer/EnemyManager"), NodePath("BackLayer/BackEnemyManager")]
 metadata/_custom_type_script = "uid://chtkpxe6gmto8"
+
+[node name="PauseLayer" parent="." unique_id=1937959359 instance=ExtResource("2_b3yaw")]
 
 [node name="FrontLayer" type="CanvasLayer" parent="." unique_id=2140184272]
 follow_viewport_enabled = true

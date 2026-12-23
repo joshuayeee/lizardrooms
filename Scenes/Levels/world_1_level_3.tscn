@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://d1oxsltc3q8ba"]
 
 [ext_resource type="Script" uid="uid://chtkpxe6gmto8" path="res://Scripts/level.gd" id="1_puwb2"]
+[ext_resource type="PackedScene" uid="uid://kta6624wpj8l" path="res://Scenes/pause_layer.tscn" id="2_bi12d"]
 [ext_resource type="PackedScene" uid="uid://cylyi3qu4kvp8" path="res://Scenes/Items/item_manager.tscn" id="2_krm0c"]
 [ext_resource type="PackedScene" uid="uid://dmdioky32x80" path="res://Scenes/special_cam_point.tscn" id="3_cdy7i"]
 [ext_resource type="PackedScene" uid="uid://btd5imykfj1hi" path="res://Scenes/false_wall_enter.tscn" id="3_h21y4"]
@@ -362,6 +363,8 @@ boss_manager = NodePath("FrontLayer/BossManager")
 end_manager = NodePath("FrontLayer/EndManager")
 enemy_managers = [NodePath("FrontLayer/EnemyManager"), NodePath("BackLayer/BackEnemyManager")]
 metadata/_custom_type_script = "uid://chtkpxe6gmto8"
+
+[node name="PauseLayer" parent="." unique_id=1937959359 instance=ExtResource("2_bi12d")]
 
 [node name="FrontLayer" type="CanvasLayer" parent="." unique_id=2140184272]
 follow_viewport_enabled = true

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://chtkpxe6gmto8" path="res://Scripts/level.gd" id="1_52gci"]
 [ext_resource type="PackedScene" uid="uid://cylyi3qu4kvp8" path="res://Scenes/Items/item_manager.tscn" id="2_b17ar"]
+[ext_resource type="PackedScene" uid="uid://kta6624wpj8l" path="res://Scenes/pause_layer.tscn" id="2_tj2rd"]
 [ext_resource type="PackedScene" uid="uid://bbyn7idhdpxwu" path="res://Scenes/cam_point_manager.tscn" id="3_lkhpy"]
 [ext_resource type="PackedScene" uid="uid://5hsfrellc33k" path="res://Scenes/cam_point.tscn" id="4_0fyff"]
 [ext_resource type="PackedScene" uid="uid://dplupq4ss4nl5" path="res://Scenes/checkpoint_manager.tscn" id="5_wjs4p"]
@@ -96,6 +97,8 @@ donuts_label = NodePath("UILayer/DonutsLabel")
 boss_manager = NodePath("FrontLayer/BossManager")
 enemy_managers = [NodePath("FrontLayer/EnemyManager"), NodePath("BackLayer/BackEnemyManager")]
 metadata/_custom_type_script = "uid://chtkpxe6gmto8"
+
+[node name="PauseLayer" parent="." unique_id=1937959359 instance=ExtResource("2_tj2rd")]
 
 [node name="FrontLayer" type="CanvasLayer" parent="." unique_id=2140184272]
 follow_viewport_enabled = true
