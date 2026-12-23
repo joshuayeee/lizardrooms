@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://kta6624wpj8l"]
+
+[ext_resource type="Texture2D" uid="uid://bks4usgjdf8h8" path="res://Assets/Sprites/PauseMenuTop.png" id="1_28hbx"]
+[ext_resource type="Script" uid="uid://wku8nr8vqm4q" path="res://Scripts/pause_layer.gd" id="1_70oss"]
+[ext_resource type="Texture2D" uid="uid://bel27gdo26uqa" path="res://Assets/Sprites/PauseMenuBot.png" id="2_70oss"]
+[ext_resource type="FontFile" uid="uid://bgjo2rmcnvcgr" path="res://Assets/Fonts/PressStart2P-Regular.ttf" id="3_dvbpf"]
+
+[node name="PauseLayer" type="CanvasLayer" unique_id=1937959359]
+process_mode = 3
+layer = 2
+script = ExtResource("1_70oss")
+
+[node name="PauseMenuTop" type="TextureRect" parent="." unique_id=1068037147]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.26700002
+anchor_right = 0.5
+anchor_bottom = 0.26700002
+offset_left = -96.0
+offset_top = -32.12001
+offset_right = -48.0
+offset_bottom = -16.12001
+scale = Vector2(4, 4)
+texture = ExtResource("1_28hbx")
+stretch_mode = 4
+
+[node name="PauseMenuBot" type="TextureRect" parent="." unique_id=1192562337]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.689
+anchor_right = 0.5
+anchor_bottom = 0.689
+offset_left = -128.0
+offset_top = -96.04001
+offset_right = -64.0
+offset_bottom = -48.04001
+scale = Vector2(4, 4)
+texture = ExtResource("2_70oss")
+stretch_mode = 4
+
+[node name="PauseLabel" type="Label" parent="." unique_id=1634672821]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.26700002
+anchor_right = 0.5
+anchor_bottom = 0.26700002
+offset_left = -40.0
+offset_top = -8.12001
+offset_right = 40.0
+offset_bottom = 7.8799896
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_dvbpf")
+theme_override_font_sizes/font_size = 16
+text = "PAUSE"
+
+[node name="ResumeLabel" type="Label" parent="." unique_id=1500611435]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.55600005
+anchor_right = 0.5
+anchor_bottom = 0.55600005
+offset_left = -48.0
+offset_top = -8.160019
+offset_right = 48.0
+offset_bottom = 7.839981
+theme_override_fonts/font = ExtResource("3_dvbpf")
+text = ">RESUME"
+
+[node name="OptionsLabel" type="Label" parent="." unique_id=2048092906]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.64400005
+anchor_right = 0.5
+anchor_bottom = 0.64400005
+offset_left = -56.0
+offset_top = -7.840027
+offset_right = 56.0
+offset_bottom = 8.159973
+theme_override_fonts/font = ExtResource("3_dvbpf")
+text = "OPTIONS"
+
+[node name="RestartLabel" type="Label" parent="." unique_id=1666322873]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.73300004
+anchor_right = 0.5
+anchor_bottom = 0.73300004
+offset_left = -56.0
+offset_top = -7.880005
+offset_right = 56.0
+offset_bottom = 8.119995
+theme_override_fonts/font = ExtResource("3_dvbpf")
+text = "RESTART"
+
+[node name="ExitLabel" type="Label" parent="." unique_id=750362044]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.822
+anchor_right = 0.5
+anchor_bottom = 0.822
+offset_left = -32.0
+offset_top = -7.9200134
+offset_right = 32.0
+offset_bottom = 8.079987
+theme_override_fonts/font = ExtResource("3_dvbpf")
+text = "EXIT"
