@@ -11,10 +11,5 @@ signal reset_request()
 signal connect_player_request(player: Player)
 signal update_labels_request()
 signal connect_end_manager_request(end_manager: EndManager)
-signal request_song(song: AudioStream, loop: bool)
-signal request_stop_song()
 
 var player_state: PlayerStateCom.States
-
-func make_song_request(song, loop) -> void:
-	request_song.emit(song, loop)

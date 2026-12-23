@@ -9,7 +9,3 @@ script = ExtResource("1_jjgbg")
 [node name="SoundPlayer" type="AudioStreamPlayer" parent="." unique_id=488739748]
 
 [node name="PlayerStateCom" parent="." unique_id=2032708199 instance=ExtResource("2_bo1nx")]
-
-[node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=1760211332]
-
-[connection signal="finished" from="MusicPlayer" to="." method="_on_music_player_finished"]

@@ -29,8 +29,6 @@
 [ext_resource type="PackedScene" uid="uid://e1uhlkhin5yk" path="res://Scenes/door.tscn" id="25_b2sa4"]
 [ext_resource type="PackedScene" uid="uid://k6eghro3lp8i" path="res://Scenes/moving_platform.tscn" id="26_k3xx2"]
 [ext_resource type="PackedScene" uid="uid://brqkuxujrqyep" path="res://Scenes/Enemies/canny_manager.tscn" id="29_ktgyv"]
-[ext_resource type="PackedScene" uid="uid://c600tjaqaei6k" path="res://Scenes/music_manager.tscn" id="30_ohpif"]
-[ext_resource type="AudioStream" uid="uid://je5bp74p5wd5" path="res://Assets/Music/weird walls bass.wav" id="31_3h7jo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ydotr"]
 size = Vector2(48, 50)
@@ -1679,8 +1677,3 @@ tile_set = SubResource("TileSet_su1xx")
 
 [node name="CannyManager" parent="BackLayer" unique_id=1726914308 node_paths=PackedStringArray("enemy_manager") instance=ExtResource("29_ktgyv")]
 enemy_manager = NodePath("../BackEnemyManager")
-
-[node name="MusicManager" parent="." unique_id=612518961 node_paths=PackedStringArray("screen") instance=ExtResource("30_ohpif")]
-screen = NodePath("..")
-song = ExtResource("31_3h7jo")
-loop = true

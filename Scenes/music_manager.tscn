@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://c600tjaqaei6k"]
-
-[ext_resource type="Script" uid="uid://sl6gvp2itccm" path="res://Scripts/music_manager.gd" id="1_760hw"]
-
-[node name="MusicManager" type="Node" unique_id=612518961]
-script = ExtResource("1_760hw")
