@@ -10,24 +10,14 @@ var curr_select: Selectables = Selectables.YES
 @onready var yes_label: Label = $YesLabel
 @onready var no_label: Label = $NoLabel
 
-func _input(_event: InputEvent) -> void:
+func _input(event: InputEvent) -> void:
 	if (get_tree().paused and visible):
-		if (Input.is_action_pressed("right")):
-			match curr_select:
-				Selectables.YES:
-					set_selected(no_label, Selectables.NO)
-					set_unselected(yes_label)
-				Selectables.NO:
-					set_selected(yes_label, Selectables.YES)
-					set_unselected(no_label)
-		elif (Input.is_action_pressed("left")):
-			match curr_select:
-				Selectables.YES:
-					set_selected(no_label, Selectables.NO)
-					set_unselected(yes_label)
-				Selectables.NO:
-					set_selected(yes_label, Selectables.YES)
-					set_unselected(no_label)
+		if (event.is_action_pressed("right") and curr_select == Selectables.YES):
+			set_selected(no_label, Selectables.NO)
+			set_unselected(yes_label)
+		elif (event.is_action_pressed("left") and curr_select == Selectables.NO):
+			set_selected(yes_label, Selectables.YES)
+			set_unselected(no_label)
 
 func check_select() -> void:
 	match curr_select:

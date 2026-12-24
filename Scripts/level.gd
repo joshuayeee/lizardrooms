@@ -120,6 +120,7 @@ func connect_pause_layer() -> void:
 	pause_layer.player_request_restart.connect(handle_restart)
 
 func handle_exit() -> void:
+	request_stat_reset.emit(true)
 	load_screen_request.emit("title_screen")
 
 func handle_restart() -> void:
