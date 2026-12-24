@@ -481,12 +481,13 @@ texture = ExtResource("24_t642k")
 [sub_resource type="TileSet" id="TileSet_1x7re"]
 sources/0 = SubResource("TileSetAtlasSource_pq7t2")
 
-[node name="World3Level2" type="Node2D" unique_id=248375851 node_paths=PackedStringArray("front_layer", "mid_layer", "UI_layer", "back_layer", "checkpoint_manager", "cam_point_manager", "jawbreaker_manager", "canny_manager", "lives_label", "donuts_label", "enemy_managers")]
+[node name="World3Level2" type="Node2D" unique_id=248375851 node_paths=PackedStringArray("front_layer", "mid_layer", "UI_layer", "back_layer", "pause_layer", "checkpoint_manager", "cam_point_manager", "jawbreaker_manager", "canny_manager", "lives_label", "donuts_label", "enemy_managers")]
 script = ExtResource("1_7pg6e")
 front_layer = NodePath("FrontLayer")
 mid_layer = NodePath("MidLayer")
 UI_layer = NodePath("UILayer")
 back_layer = NodePath("BackLayer")
+pause_layer = NodePath("PauseLayer")
 checkpoint_manager = NodePath("FrontLayer/CheckpointManager")
 cam_point_manager = NodePath("FrontLayer/CamPointManager")
 jawbreaker_manager = NodePath("FrontLayer/JawbreakerManager")

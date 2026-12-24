@@ -1,0 +1,122 @@
+[gd_scene format=3 uid="uid://crpoeo38jmaai"]
+
+[ext_resource type="Texture2D" uid="uid://bks4usgjdf8h8" path="res://Assets/Sprites/PauseMenuTop.png" id="1_1och7"]
+[ext_resource type="Script" uid="uid://b85h8yo6kk4le" path="res://Scripts/pause_menu.gd" id="1_bpi0q"]
+[ext_resource type="Texture2D" uid="uid://bel27gdo26uqa" path="res://Assets/Sprites/PauseMenuBot.png" id="2_bpi0q"]
+[ext_resource type="FontFile" uid="uid://bgjo2rmcnvcgr" path="res://Assets/Fonts/PressStart2P-Regular.ttf" id="3_vmyb1"]
+
+[node name="PauseMenu" type="Control" unique_id=1082218238]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_bpi0q")
+metadata/_custom_type_script = "uid://b1v08hqc5p6q7"
+
+[node name="PauseMenuTop" type="TextureRect" parent="." unique_id=520082855]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.26700002
+anchor_right = 0.5
+anchor_bottom = 0.26700002
+offset_left = -96.0
+offset_top = -32.12001
+offset_right = -48.0
+offset_bottom = -16.12001
+scale = Vector2(4, 4)
+texture = ExtResource("1_1och7")
+stretch_mode = 4
+
+[node name="PauseMenuBot" type="TextureRect" parent="." unique_id=1737331724]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.689
+anchor_right = 0.5
+anchor_bottom = 0.689
+offset_left = -128.0
+offset_top = -96.04001
+offset_right = -64.0
+offset_bottom = -48.04001
+scale = Vector2(4, 4)
+texture = ExtResource("2_bpi0q")
+stretch_mode = 4
+
+[node name="PauseLabel" type="Label" parent="." unique_id=476721846]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.26700002
+anchor_right = 0.5
+anchor_bottom = 0.26700002
+offset_left = -40.0
+offset_top = -8.12001
+offset_right = 40.0
+offset_bottom = 7.8799896
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_vmyb1")
+theme_override_font_sizes/font_size = 16
+text = "PAUSE"
+
+[node name="ResumeLabel" type="Label" parent="." unique_id=318733529]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.55600005
+anchor_right = 0.5
+anchor_bottom = 0.55600005
+offset_left = -48.0
+offset_top = -8.160019
+offset_right = 48.0
+offset_bottom = 7.839981
+theme_override_fonts/font = ExtResource("3_vmyb1")
+text = ">RESUME"
+
+[node name="OptionsLabel" type="Label" parent="." unique_id=1700370792]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.64400005
+anchor_right = 0.5
+anchor_bottom = 0.64400005
+offset_left = -56.0
+offset_top = -7.840027
+offset_right = 56.0
+offset_bottom = 8.159973
+theme_override_colors/font_color = Color(0.33333334, 0.33333334, 0.33333334, 1)
+theme_override_fonts/font = ExtResource("3_vmyb1")
+text = "OPTIONS"
+
+[node name="RestartLabel" type="Label" parent="." unique_id=1963811119]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.73300004
+anchor_right = 0.5
+anchor_bottom = 0.73300004
+offset_left = -56.0
+offset_top = -7.880005
+offset_right = 56.0
+offset_bottom = 8.119995
+theme_override_colors/font_color = Color(0.33333334, 0.33333334, 0.33333334, 1)
+theme_override_fonts/font = ExtResource("3_vmyb1")
+text = "RESTART"
+
+[node name="ExitLabel" type="Label" parent="." unique_id=1202823896]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.822
+anchor_right = 0.5
+anchor_bottom = 0.822
+offset_left = -32.0
+offset_top = -7.9200134
+offset_right = 32.0
+offset_bottom = 8.079987
+theme_override_colors/font_color = Color(0.33333334, 0.33333334, 0.33333334, 1)
+theme_override_fonts/font = ExtResource("3_vmyb1")
+text = "EXIT"

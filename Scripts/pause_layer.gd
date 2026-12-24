@@ -2,70 +2,90 @@ extends CanvasLayer
 
 class_name PauseLayer
 
-enum Selectables {RESUME, OPTIONS, RESTART, EXIT}
-var curr_select: Selectables = Selectables.RESUME
+signal player_request_exit()
+signal player_request_restart()
 
-@onready var resume_label: Label = $ResumeLabel
-@onready var options_label: Label = $OptionsLabel
-@onready var restart_label: Label = $RestartLabel
-@onready var exit_label: Label = $ExitLabel
+@onready var pause_menu: PauseMenu = $PauseMenu
+@onready var exit_pop_up: ExitPopUp = $ExitPopUp
+@onready var restart_pop_up: RestartPopUp = $RestartPopUp
+@onready var options_menu: OptionsMenu = $OptionsMenu
+
+enum Menus {PAUSE, OPTIONS, RESTART, EXIT}
+
+var active_menu: Menu = null
 
 func _ready() -> void:
-	unpause_game()
+	connect_pause_menu()
+	connect_exit_pop_up()
+	connect_restart_pop_up()
+	connect_options_menu()
 
 func _input(_event: InputEvent) -> void:
 	if (Global.game_active):
-		if (get_tree().paused):
+		if (not get_tree().paused):
 			if (Input.is_action_just_pressed("start")):
-				match curr_select:
-					Selectables.RESUME:
-						unpause_game()
-			elif (Input.is_action_just_pressed("down")):
-				match curr_select:
-					Selectables.RESUME:
-						set_selected(options_label, Selectables.OPTIONS)
-						set_unselected(resume_label)
-					Selectables.OPTIONS:
-						set_selected(restart_label, Selectables.RESTART)
-						set_unselected(options_label)
-					Selectables.RESTART:
-						set_selected(exit_label, Selectables.EXIT)
-						set_unselected(restart_label)
-					Selectables.EXIT:
-						set_selected(resume_label, Selectables.RESUME)
-						set_unselected(exit_label)
-			elif (Input.is_action_just_pressed("up")):
-				match curr_select:
-					Selectables.RESUME:
-						set_selected(exit_label, Selectables.EXIT)
-						set_unselected(resume_label)
-					Selectables.OPTIONS:
-						set_selected(resume_label, Selectables.RESUME)
-						set_unselected(options_label)
-					Selectables.RESTART:
-						set_selected(options_label, Selectables.OPTIONS)
-						set_unselected(restart_label)
-					Selectables.EXIT:
-						set_selected(restart_label, Selectables.RESTART)
-						set_unselected(exit_label)
+				activate_menu(Menus.PAUSE)
+				handle_pause()
 		else:
 			if (Input.is_action_just_pressed("start")):
-				pause_game()
+				if (active_menu != null):
+					active_menu.check_select()
 
-func pause_game() -> void:
-	visible = true
+func activate_menu(my_menu: Menus) -> void:
+	match my_menu:
+		Menus.PAUSE:
+			pause_menu.visible = true
+			active_menu = pause_menu
+		Menus.OPTIONS:
+			options_menu.visible = true
+			active_menu = options_menu
+		Menus.RESTART:
+			restart_pop_up.visible = true
+			active_menu = restart_pop_up
+		Menus.EXIT:
+			exit_pop_up.visible = true
+			active_menu = exit_pop_up
+
+func deactivate_menu(my_menu: Menus) -> void:
+	match my_menu:
+		Menus.PAUSE:
+			pause_menu.visible = false
+		Menus.OPTIONS:
+			options_menu.visible = false
+		Menus.RESTART:
+			restart_pop_up.visible = false
+		Menus.EXIT:
+			exit_pop_up.visible = false
+
+func connect_pause_menu() -> void:
+	pause_menu.request_unpause.connect(handle_unpause)
+	pause_menu.request_activate_menu.connect(activate_menu)
+	pause_menu.request_deactivate_menu.connect(deactivate_menu)
+
+func connect_exit_pop_up() -> void:
+	exit_pop_up.request_exit.connect(handle_exit)
+	exit_pop_up.request_activate_menu.connect(activate_menu)
+	exit_pop_up.request_deactivate_menu.connect(deactivate_menu)
+
+func connect_restart_pop_up() -> void:
+	restart_pop_up.request_restart.connect(handle_restart)
+	restart_pop_up.request_activate_menu.connect(activate_menu)
+	restart_pop_up.request_deactivate_menu.connect(deactivate_menu)
+
+func connect_options_menu() -> void:
+	options_menu.request_activate_menu.connect(activate_menu)
+	options_menu.request_deactivate_menu.connect(deactivate_menu)
+
+func handle_pause() -> void:
 	get_tree().paused = true
 
-func unpause_game() -> void:
-	visible = false
+func handle_unpause() -> void:
 	get_tree().paused = false
 
-func set_selected(my_label: Label, my_select: Selectables) -> void:
-	my_label.set("theme_override_colors/font_color", Color.WHITE)
-	var new_text: String = ">%s" % my_label.text
-	my_label.text = new_text
-	curr_select = my_select
+func handle_exit() -> void:
+	handle_unpause()
+	player_request_exit.emit()
 
-func set_unselected(my_label: Label) -> void:
-	my_label.set("theme_override_colors/font_color", Color(0.333, 0.333, 0.333, 1.0))
-	my_label.text = my_label.text.substr(1)
+func handle_restart() -> void:
+	handle_unpause()
+	player_request_restart.emit()

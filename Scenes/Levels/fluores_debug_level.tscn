@@ -82,12 +82,13 @@ physics_layer_0/collision_mask = 7203
 
 [sub_resource type="TileSet" id="TileSet_3o7cg"]
 
-[node name="BaseLevel" type="Node2D" unique_id=248375851 node_paths=PackedStringArray("front_layer", "mid_layer", "UI_layer", "back_layer", "checkpoint_manager", "cam_point_manager", "jawbreaker_manager", "canny_manager", "lives_label", "donuts_label", "boss_manager", "enemy_managers")]
+[node name="BaseLevel" type="Node2D" unique_id=248375851 node_paths=PackedStringArray("front_layer", "mid_layer", "UI_layer", "back_layer", "pause_layer", "checkpoint_manager", "cam_point_manager", "jawbreaker_manager", "canny_manager", "lives_label", "donuts_label", "boss_manager", "enemy_managers")]
 script = ExtResource("1_mntsr")
 front_layer = NodePath("FrontLayer")
 mid_layer = NodePath("MidLayer")
 UI_layer = NodePath("UILayer")
 back_layer = NodePath("BackLayer")
+pause_layer = NodePath("PauseLayer")
 checkpoint_manager = NodePath("FrontLayer/CheckpointManager")
 cam_point_manager = NodePath("FrontLayer/CamPointManager")
 jawbreaker_manager = NodePath("FrontLayer/JawbreakerManager")

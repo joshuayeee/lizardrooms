@@ -9,6 +9,7 @@ const CAM = preload("uid://caj7fxc0ctv5a")
 @export var mid_layer: CanvasLayer = null
 @export var UI_layer: CanvasLayer = null
 @export var back_layer: CanvasLayer = null
+@export var pause_layer: PauseLayer = null
 @export var checkpoint_manager: CheckpointManager = null
 @export var cam_point_manager: CamPointManager = null
 @export var jawbreaker_manager: JawbreakerManager = null
@@ -57,6 +58,9 @@ func _ready() -> void:
 	connect_player_request.emit(player)
 	
 	update_labels_request.emit()
+	
+	if (pause_layer != null):
+		connect_pause_layer()
 
 func spawn_player(spawn_point: Marker2D) -> Player:
 	var new_player: Player = PLAYER.instantiate()
@@ -111,6 +115,16 @@ func change_player_layer(layer_name: String) -> void:
 		"back":
 			player.reparent(back_layer)
 
+func connect_pause_layer() -> void:
+	pause_layer.player_request_exit.connect(handle_exit)
+	pause_layer.player_request_restart.connect(handle_restart)
+
+func handle_exit() -> void:
+	load_screen_request.emit("title_screen")
+
+func handle_restart() -> void:
+	request_stat_reset.emit(false)
+	respawn()
 
 #debug
 func _process(_delta: float) -> void:

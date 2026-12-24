@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://u5wfc2hbbkk8"]
+
+[ext_resource type="Texture2D" uid="uid://bel27gdo26uqa" path="res://Assets/Sprites/PauseMenuBot.png" id="1_juhul"]
+[ext_resource type="Script" uid="uid://d38glymw7w2i8" path="res://Scripts/exit_pop_up.gd" id="1_vdi5j"]
+[ext_resource type="FontFile" uid="uid://bgjo2rmcnvcgr" path="res://Assets/Fonts/PressStart2P-Regular.ttf" id="2_vdi5j"]
+
+[node name="ExitPopUp" type="Control" unique_id=447321507]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vdi5j")
+metadata/_custom_type_script = "uid://b1v08hqc5p6q7"
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=764950815]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.51100004
+anchor_right = 0.5
+anchor_bottom = 0.51100004
+offset_left = -128.0
+offset_top = -95.96001
+offset_right = -64.0
+offset_bottom = -47.960007
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(4, 4)
+texture = ExtResource("1_juhul")
+stretch_mode = 4
+
+[node name="SureLabel" type="Label" parent="." unique_id=1650018513]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.42600003
+anchor_right = 0.5
+anchor_bottom = 0.42600003
+offset_left = -104.0
+offset_top = -17.360016
+offset_right = 104.0
+offset_bottom = 17.639984
+theme_override_fonts/font = ExtResource("2_vdi5j")
+text = "ARE YOU SURE?
+"
+horizontal_alignment = 1
+
+[node name="ProgressLabel" type="Label" parent="." unique_id=1020045653]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.53900003
+anchor_right = 0.5
+anchor_bottom = 0.53900003
+offset_left = -120.0
+offset_top = -26.040009
+offset_right = 120.0
+offset_bottom = 5.9599915
+theme_override_fonts/font = ExtResource("2_vdi5j")
+theme_override_font_sizes/font_size = 8
+text = "PROGRESS IS SAVED UP TO THE
+START OF THE LEVEL
+
+COINS AND POWERUPS 
+ARE NOT SAVED"
+horizontal_alignment = 1
+
+[node name="YesLabel" type="Label" parent="." unique_id=1561275184]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.425
+anchor_top = 0.689
+anchor_right = 0.425
+anchor_bottom = 0.689
+offset_left = -32.0
+offset_top = -8.040009
+offset_right = 32.0
+offset_bottom = 7.9599915
+theme_override_fonts/font = ExtResource("2_vdi5j")
+text = ">YES"
+
+[node name="NoLabel" type="Label" parent="." unique_id=419102413]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.61200005
+anchor_top = 0.689
+anchor_right = 0.61200005
+anchor_bottom = 0.689
+offset_left = -31.680023
+offset_top = -8.040009
+offset_right = 32.319977
+offset_bottom = 7.9599915
+theme_override_colors/font_color = Color(0.33333334, 0.33333334, 0.33333334, 1)
+theme_override_fonts/font = ExtResource("2_vdi5j")
+text = "NO"

@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://ch73uvn7mgxky"]
+
+[ext_resource type="Script" uid="uid://d0y1wwvoumuyr" path="res://Scripts/restart_pop_up.gd" id="1_feqnv"]
+[ext_resource type="Texture2D" uid="uid://bel27gdo26uqa" path="res://Assets/Sprites/PauseMenuBot.png" id="2_c68ux"]
+[ext_resource type="FontFile" uid="uid://bgjo2rmcnvcgr" path="res://Assets/Fonts/PressStart2P-Regular.ttf" id="3_e6ytj"]
+
+[node name="RestartPopUp" type="Control" unique_id=1128299754]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_feqnv")
+metadata/_custom_type_script = "uid://b1v08hqc5p6q7"
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1905034922]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 8.0
+anchor_top = 4.6000004
+anchor_right = 8.0
+anchor_bottom = 4.6000004
+offset_left = -128.0
+offset_top = -96.000015
+offset_right = -64.0
+offset_bottom = -48.000015
+scale = Vector2(4, 4)
+texture = ExtResource("2_c68ux")
+stretch_mode = 4
+
+[node name="SureLabel" type="Label" parent="." unique_id=1441070014]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 8.0
+anchor_top = 3.6000001
+anchor_right = 8.0
+anchor_bottom = 3.6000001
+offset_left = -104.0
+offset_top = -8.0
+offset_right = 104.0
+offset_bottom = 8.0
+theme_override_fonts/font = ExtResource("3_e6ytj")
+text = "ARE YOU SURE?"
+
+[node name="ProgressLabel" type="Label" parent="." unique_id=653321948]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 8.1
+anchor_top = 4.887
+anchor_right = 8.1
+anchor_bottom = 4.887
+offset_left = -76.0
+offset_top = -11.480011
+offset_right = 76.0
+offset_bottom = 11.519989
+theme_override_fonts/font = ExtResource("3_e6ytj")
+theme_override_font_sizes/font_size = 8
+text = "YOU WILL LOSE YOUR 
+COINS AND POWERUPS"
+
+[node name="YesLabel" type="Label" parent="." unique_id=673566171]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 6.8
+anchor_top = 6.287
+anchor_right = 6.8
+anchor_bottom = 6.287
+offset_left = -32.0
+offset_top = -11.480011
+offset_right = 32.0
+offset_bottom = 11.519989
+theme_override_fonts/font = ExtResource("3_e6ytj")
+text = ">YES"
+
+[node name="NoLabel" type="Label" parent="." unique_id=2125569069]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 9.8
+anchor_top = 6.287
+anchor_right = 9.8
+anchor_bottom = 6.287
+offset_left = -32.0
+offset_top = -11.480011
+offset_right = 32.0
+offset_bottom = 11.519989
+theme_override_colors/font_color = Color(0.33333334, 0.33333334, 0.33333334, 1)
+theme_override_fonts/font = ExtResource("3_e6ytj")
+text = "NO"

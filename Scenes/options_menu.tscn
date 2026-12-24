@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://ca6ghbcfghh74"]
+
+[ext_resource type="Script" uid="uid://bkuw2inycsy7h" path="res://Scripts/options_menu.gd" id="1_l1wg4"]
+[ext_resource type="Texture2D" uid="uid://bel27gdo26uqa" path="res://Assets/Sprites/PauseMenuBot.png" id="2_inh3s"]
+[ext_resource type="FontFile" uid="uid://bgjo2rmcnvcgr" path="res://Assets/Fonts/PressStart2P-Regular.ttf" id="3_m6e8v"]
+
+[node name="OptionsMenu" type="Control" unique_id=224780013]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_l1wg4")
+metadata/_custom_type_script = "uid://b1v08hqc5p6q7"
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1180691611]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 8.0
+anchor_top = 4.6000004
+anchor_right = 8.0
+anchor_bottom = 4.6000004
+offset_left = -128.0
+offset_top = -96.000015
+offset_right = -64.0
+offset_bottom = -48.000015
+scale = Vector2(4, 4)
+texture = ExtResource("2_inh3s")
+stretch_mode = 4
+
+[node name="OptionsLabel" type="Label" parent="." unique_id=388636988]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 8.0
+anchor_top = 2.887
+anchor_right = 8.0
+anchor_bottom = 2.887
+offset_left = -56.0
+offset_top = -11.480003
+offset_right = 56.0
+offset_bottom = 11.519997
+theme_override_fonts/font = ExtResource("3_m6e8v")
+text = "OPTIONS"
+
+[node name="BackLabel" type="Label" parent="." unique_id=949641019]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 8.200001
+anchor_top = 6.287
+anchor_right = 8.200001
+anchor_bottom = 6.287
+offset_left = -40.00003
+offset_top = -11.480011
+offset_right = 39.99997
+offset_bottom = 11.519989
+theme_override_fonts/font = ExtResource("3_m6e8v")
+text = ">BACK"

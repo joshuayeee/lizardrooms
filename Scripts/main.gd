@@ -94,9 +94,11 @@ func connect_screen_signals() -> void:
 	screen.connect_player_request.connect(connect_player_signals)
 	screen.update_labels_request.connect(update_level_labels)
 	screen.connect_end_manager_request.connect(connect_end_manager)
+	screen.request_stat_reset.connect(reset_stats)
 
-func reset_stats() -> void:
-	lives = 2
+func reset_stats(reset_lives: bool = true) -> void:
+	if (reset_lives):
+		lives = 2
 	donuts = 0
 	checkpoint_num = 0
 
