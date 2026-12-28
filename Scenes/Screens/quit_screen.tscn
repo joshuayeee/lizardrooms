@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://l6005kajtyme"]
+
+[ext_resource type="Script" uid="uid://1tqk0giqqv1j" path="res://Scripts/quit_screen.gd" id="1_t7cma"]
+[ext_resource type="FontFile" uid="uid://bgjo2rmcnvcgr" path="res://Assets/Fonts/PressStart2P-Regular.ttf" id="2_t7cma"]
+
+[node name="QuitScreen" type="Node2D" unique_id=732208692]
+script = ExtResource("1_t7cma")
+metadata/_custom_type_script = "uid://d4hnb6fqi68nx"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2142223144]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=2016462258]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="SureLabel" type="Label" parent="CanvasLayer" unique_id=220920993]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.44200003
+anchor_right = 0.5
+anchor_bottom = 0.44200003
+offset_left = -104.0
+offset_top = -9.12001
+offset_right = 104.0
+offset_bottom = 8.87999
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_t7cma")
+text = "ARE YOU SURE?"
+
+[node name="YesLabel" type="Label" parent="CanvasLayer" unique_id=1174296302]
+anchors_preset = -1
+anchor_left = 0.284
+anchor_top = 0.726
+anchor_right = 0.284
+anchor_bottom = 0.726
+offset_left = -31.76001
+offset_top = -11.360016
+offset_right = 32.23999
+offset_bottom = 11.639984
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_t7cma")
+text = ">YES"
+
+[node name="NoLabel" type="Label" parent="CanvasLayer" unique_id=586197958]
+anchors_preset = -1
+anchor_left = 0.702
+anchor_top = 0.726
+anchor_right = 0.702
+anchor_bottom = 0.726
+offset_left = -24.28003
+offset_top = -11.360016
+offset_right = 23.71997
+offset_bottom = 11.639984
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.33333334, 0.33333334, 0.33333334, 1)
+theme_override_fonts/font = ExtResource("2_t7cma")
+text = "NO"

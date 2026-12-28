@@ -162,8 +162,3 @@ func check_max_donuts() -> void:
 func play_sound(stream: AudioStream) -> void:
 	sound_player.stream = stream
 	sound_player.play()
-
-#debug
-func _input(_event: InputEvent) -> void:
-	if (Input.is_action_pressed("quit")):
-		get_tree().quit()

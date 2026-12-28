@@ -85,7 +85,7 @@ func handle_settings() -> void:
 	pass
 
 func handle_exit() -> void:
-	pass
+	load_screen_request.emit("quit_screen")
 
 # debug
 func load_debug_levels() -> void:
