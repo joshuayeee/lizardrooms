@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b6i8xsreokir"]
 
 [ext_resource type="Script" uid="uid://0h1hswqb5xlq" path="res://Scripts/fence.gd" id="1_3vuvy"]
-[ext_resource type="Texture2D" uid="uid://bdrykgk7toblo" path="res://Assets/Sprites/Fence2.png" id="2_3vuvy"]
+[ext_resource type="Texture2D" uid="uid://c0xp2rnfgh07e" path="res://Assets/Sprites/Fence3.png" id="2_3vuvy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jh5pk"]
 size = Vector2(64, 44)
